@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { EmployeeListComponent } from './components/employee-list/employee-list.component';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [NavbarComponent, EmployeeListComponent],
+  template: `
+    <app-navbar></app-navbar>
+    <app-employee-list></app-employee-list>
+  `
 })
-export class App {
-  protected readonly title = signal('employee-dashboard');
-}
+export class AppComponent {}
